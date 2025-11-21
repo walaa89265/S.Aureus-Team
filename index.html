@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staphylococcus aureus - Sci-Fi Awareness</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', 'Helvetica Neue', sans-serif;
+            background: linear-gradient(135deg, #0A0F1F 0%, #150022 50%, #0D0615 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            color: #E0E0E0;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Animated circuit grid background pattern */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(0deg, transparent 24%, rgba(0, 229, 255, 0.03) 25%, rgba(0, 229, 255, 0.03) 26%, transparent 27%, transparent 74%, rgba(0, 229, 255, 0.03) 75%, rgba(0, 229, 255, 0.03) 76%, transparent 77%, transparent),
+                linear-gradient(90deg, transparent 24%, rgba(0, 229, 255, 0.03) 25%, rgba(0, 229, 255, 0.03) 26%, transparent 27%, transparent 74%, rgba(0, 229, 255, 0.03) 75%, rgba(0, 229, 255, 0.03) 76%, transparent 77%, transparent);
+            background-size: 50px 50px;
+            pointer-events: none;
+            z-index: 0;
+            animation: gridShift 20s linear infinite;
+        }
+
+        @keyframes gridShift {
+            0% {
+                transform: translateY(0);
+            }
+            100% {
+                transform: translateY(50px);
+            }
+        }
+
+        /* Glowing neon pulse overlay */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: -100%;
+            width: 200%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(0, 229, 255, 0.1),
+                transparent
+            );
+            animation: neonScan 6s infinite;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @keyframes neonScan {
+            0% {
+                left: -100%;
+            }
+            50% {
+                left: 100%;
+            }
+            100% {
+                left: -100%;
+            }
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 70px 30px;
+        }
+
+        /* Main Title */
+        h1 {
+            text-align: center;
+            font-size: 5rem;
+            font-weight: 900;
+            color: #00E5FF;
+            margin-bottom: 10px;
+            letter-spacing: 3px;
+            text-shadow: 
+                0 0 10px #00E5FF,
+                0 0 25px #00B8D4,
+                0 0 40px #0095B8,
+                0 0 60px #006B8F;
+            animation: titlePulse 4s ease-in-out infinite;
+        }
+
+        @keyframes titlePulse {
+            0%, 100% {
+                text-shadow: 
+                    0 0 10px #00E5FF,
+                    0 0 25px #00B8D4,
+                    0 0 40px #0095B8,
+                    0 0 60px #006B8F;
+            }
+            50% {
+                text-shadow: 
+                    0 0 15px #00E5FF,
+                    0 0 35px #00C9FF,
+                    0 0 55px #00E5FF,
+                    0 0 75px #0080B0;
+            }
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 1.4rem;
+            color: #C77DFF;
+            margin-bottom: 70px;
+            font-weight: 300;
+            letter-spacing: 1px;
+            text-shadow: 0 0 10px rgba(199, 125, 255, 0.6);
+        }
+
+        /* Cards Container */
+        .cards-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 35px;
+            justify-content: center;
+            margin-bottom: 90px;
+        }
+
+        /* Individual Card - Holographic Sci-Fi Panel */
+        .card {
+            flex: 1;
+            min-width: 300px;
+            max-width: 380px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(0, 229, 255, 0.4);
+            border-radius: 18px;
+            backdrop-filter: blur(10px);
+            padding: 45px 35px;
+            box-shadow: 
+                0 0 20px rgba(199, 125, 255, 0.3),
+                0 0 40px rgba(0, 229, 255, 0.15),
+                inset 0 0 30px rgba(0, 229, 255, 0.08);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Circuit corner accents */
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 30px;
+            height: 30px;
+            border-top: 3px solid #00E5FF;
+            border-left: 3px solid #00E5FF;
+            opacity: 0.6;
+        }
+
+        .card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 30px;
+            height: 30px;
+            border-bottom: 3px solid #C77DFF;
+            border-right: 3px solid #C77DFF;
+            opacity: 0.6;
+        }
+
+        /* Corner accent top-right and bottom-left */
+        .card-corner-tr {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 30px;
+            height: 30px;
+            border-top: 3px solid #C77DFF;
+            border-right: 3px solid #C77DFF;
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        .card-corner-bl {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 30px;
+            height: 30px;
+            border-bottom: 3px solid #00E5FF;
+            border-left: 3px solid #00E5FF;
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        .card:hover {
+            transform: translateY(-12px) scale(1.04);
+            border-color: rgba(0, 229, 255, 0.8);
+            box-shadow: 
+                0 0 30px rgba(0, 229, 255, 0.6),
+                0 0 50px rgba(199, 125, 255, 0.5),
+                0 15px 40px rgba(0, 229, 255, 0.2),
+                inset 0 0 40px rgba(0, 229, 255, 0.12);
+        }
+
+        .card h2 {
+            font-size: 1.9rem;
+            color: #C77DFF;
+            margin-bottom: 20px;
+            text-shadow: 
+                0 0 10px rgba(199, 125, 255, 0.5),
+                0 0 20px rgba(0, 229, 255, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+        }
+
+        .card p {
+            font-size: 1.05rem;
+            color: #D0D0D0;
+            line-height: 1.7;
+            font-weight: 400;
+        }
+
+        /* Quiz Section */
+        .quiz-section {
+            background: rgba(255, 255, 255, 0.06);
+            border: 2px solid rgba(0, 229, 255, 0.35);
+            border-radius: 18px;
+            backdrop-filter: blur(10px);
+            padding: 60px 50px;
+            margin-bottom: 80px;
+            box-shadow: 
+                0 0 25px rgba(0, 229, 255, 0.25),
+                0 0 50px rgba(199, 125, 255, 0.15),
+                inset 0 0 30px rgba(0, 229, 255, 0.06);
+            position: relative;
+        }
+
+        .quiz-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #00E5FF, transparent);
+        }
+
+        .quiz-section h3 {
+            text-align: center;
+            font-size: 2.1rem;
+            margin-bottom: 50px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            background: linear-gradient(90deg, #00E5FF, #C77DFF, #00E5FF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: drop-shadow(0 0 8px rgba(0, 229, 255, 0.4));
+        }
+
+        .quiz-list {
+            list-style: none;
+            max-width: 750px;
+            margin: 0 auto;
+        }
+
+        .quiz-item {
+            background: rgba(255, 255, 255, 0.04);
+            border-left: 4px solid #00E5FF;
+            border-radius: 12px;
+            padding: 22px 28px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+            position: relative;
+            padding-left: 50px;
+        }
+
+        .quiz-item::before {
+            content: '◆';
+            position: absolute;
+            left: 15px;
+            top: 22px;
+            color: #00E5FF;
+            font-size: 1.2rem;
+            text-shadow: 0 0 8px #00E5FF;
+            animation: glowPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes glowPulse {
+            0%, 100% {
+                opacity: 0.6;
+                text-shadow: 0 0 8px #00E5FF;
+            }
+            50% {
+                opacity: 1;
+                text-shadow: 0 0 15px #00E5FF;
+            }
+        }
+
+        .quiz-item:hover {
+            background: rgba(0, 229, 255, 0.08);
+            border-left-color: #C77DFF;
+            box-shadow: 0 0 15px rgba(0, 229, 255, 0.2);
+        }
+
+        .quiz-item p {
+            color: #E0E0E0;
+            font-size: 1.08rem;
+            font-weight: 500;
+            margin: 0;
+        }
+
+        /* Call-to-Action Section */
+        .cta-section {
+            background: rgba(100, 255, 218, 0.08);
+            border: 2px solid rgba(100, 255, 218, 0.4);
+            border-radius: 18px;
+            padding: 50px 45px;
+            text-align: center;
+            margin-bottom: 70px;
+            box-shadow: 
+                0 0 25px rgba(100, 255, 218, 0.25),
+                0 0 50px rgba(0, 229, 255, 0.15),
+                inset 0 0 30px rgba(100, 255, 218, 0.06);
+            animation: ctaGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes ctaGlow {
+            0%, 100% {
+                box-shadow: 
+                    0 0 25px rgba(100, 255, 218, 0.25),
+                    0 0 50px rgba(0, 229, 255, 0.15),
+                    inset 0 0 30px rgba(100, 255, 218, 0.06);
+            }
+            50% {
+                box-shadow: 
+                    0 0 35px rgba(100, 255, 218, 0.4),
+                    0 0 60px rgba(0, 229, 255, 0.25),
+                    inset 0 0 40px rgba(100, 255, 218, 0.1);
+            }
+        }
+
+        .cta-section p {
+            font-size: 1.5rem;
+            color: #64FFDA;
+            font-weight: 700;
+            text-shadow: 
+                0 0 10px #64FFDA,
+                0 0 20px rgba(0, 229, 255, 0.4);
+            line-height: 1.8;
+            letter-spacing: 0.5px;
+        }
+
+        /* Disclaimer */
+        .disclaimer {
+            text-align: center;
+            color: #9E9E9E;
+            font-size: 0.95rem;
+            margin-bottom: 50px;
+            font-weight: 400;
+            opacity: 0.85;
+            transition: opacity 0.3s ease;
+        }
+
+        .disclaimer:hover {
+            opacity: 1;
+            color: #B0B0B0;
+        }
+
+        /* Footer */
+        footer {
+            border-top: 2px solid;
+            border-image: linear-gradient(90deg, transparent, #00E5FF, rgba(199, 125, 255, 0.6), transparent) 1;
+            padding-top: 35px;
+            text-align: center;
+            position: relative;
+        }
+
+        footer p {
+            color: #00E5FF;
+            font-size: 0.98rem;
+            margin: 10px 0;
+            font-weight: 500;
+            text-shadow: 0 0 8px rgba(0, 229, 255, 0.4);
+            letter-spacing: 0.5px;
+        }
+
+        footer .institution {
+            font-size: 0.88rem;
+            color: #C77DFF;
+            margin-top: 18px;
+            font-weight: 400;
+            text-shadow: 0 0 6px rgba(199, 125, 255, 0.3);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 3rem;
+            }
+
+            .subtitle {
+                font-size: 1.1rem;
+            }
+
+            .cards-container {
+                flex-direction: column;
+                gap: 25px;
+            }
+
+            .card {
+                max-width: 100%;
+            }
+
+            .quiz-section {
+                padding: 40px 25px;
+            }
+
+            .quiz-section h3 {
+                font-size: 1.6rem;
+            }
+
+            .cta-section {
+                padding: 35px 25px;
+            }
+
+            .cta-section p {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Main Title -->
+        <h1>🚨 STAPHYLOCOCCUS AUREUS</h1>
+        <p class="subtitle">MICROBIAL THREAT ASSESSMENT SYSTEM</p>
+
+        <!-- Awareness Cards -->
+        <div class="cards-container">
+            <!-- Card 1 -->
+            <div class="card">
+                <div class="card-corner-tr"></div>
+                <div class="card-corner-bl"></div>
+                <h2>🦠 Pathogenic Profile</h2>
+                <p>
+                    Staphylococcus aureus is a gram-positive spherical bacterium existing as a virulent nosocomial pathogen. It colonizes human skin and respiratory tracts, capable of triggering localized skin infections, pneumonia, bacteremia, and potentially fatal toxic shock syndrome when pathogenic mechanisms are activated.
+                </p>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="card">
+                <div class="card-corner-tr"></div>
+                <div class="card-corner-bl"></div>
+                <h2>⚠️ Transmission Matrix</h2>
+                <p>
+                    Primary transmission occurs through direct contact with infected wounds, contaminated surfaces, and respiratory droplets. MRSA (methicillin-resistant S. aureus) variants demonstrate alarming antibiotic resistance. Healthcare environments, crowded facilities, and immunocompromised hosts present elevated infection probability indices.
+                </p>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="card">
+                <div class="card-corner-tr"></div>
+                <div class="card-corner-bl"></div>
+                <h2>🛡️ Protective Countermeasures</h2>
+                <p>
+                    Implement aggressive hand hygiene protocols, maintain strict wound asepsis, avoid shared personal equipment, and ensure environmental decontamination. Antimicrobial stewardship, timely antibiotic therapy, and preventive vaccination strategies are critical for infection mitigation and resistance suppression.
+                </p>
+            </div>
+        </div>
+
+        <!-- Quiz Section -->
+        <div class="quiz-section">
+            <h3>Are You at Risk of Staphylococcus aureus? 🩺</h3>
+            <ul class="quiz-list">
+                <li class="quiz-item">
+                    <p>Do you frequently experience exposed cuts, wounds, or skin breaks? 🩹</p>
+                </li>
+                <li class="quiz-item">
+                    <p>Have you used shared towels, razors, or gym equipment recently? 🏋️‍♂️</p>
+                </li>
+                <li class="quiz-item">
+                    <p>Have you had repeated boils or recurrent skin infections? 🔥</p>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Call-to-Action -->
+        <div class="cta-section">
+            <p>
+                ⚡ IMMEDIATE ACTION REQUIRED: If you exhibit symptoms of S. aureus infection—fever, purulent lesions, localized erythema, or systemic inflammation—seek immediate medical intervention. Early diagnosis and antimicrobial therapy are critical to prevent fatal complications and septic cascade progression.
+            </p>
+        </div>
+
+        <!-- Disclaimer -->
+        <p class="disclaimer">
+            This page was prepared for awareness and educational purposes only. 🤖
+        </p>
+
+        <!-- Footer -->
+        <footer>
+            <p>Sponsored by the Staphylococcus aureus Awareness Team</p>
+            <p class="institution">
+                Under the supervision of the Department of Microbiology and Immunology<br>
+                El Salehya El Gadida University
+            </p>
+        </footer>
+    </div>
+</body>
+</html>
